@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4-bit Fibonacci LFSR｜狀態轉移</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--surface:#f3f4f6;--text:#1f2937;--muted:#64748b;--border:#d1d5db;--accent:#2563eb;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#171717;--surface:#282828;--text:#f3f4f6;--muted:#a3a3a3;--border:#525252;--accent:#2563eb}}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:540px;margin:auto}
+h1{font-size:1.15rem;margin:0 0 4px}
+.note{font-size:.85rem;color:var(--muted);margin:0 0 12px}
+.panel{border:1px solid var(--border);border-radius:12px;padding:16px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.caption{font-size:.86rem;color:var(--muted)}
+.value{font:600 1.3rem/1.4 ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+.bits{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.bit{text-align:center;font-size:.8rem;color:var(--muted)}
+.bit strong{display:block;margin-top:5px;padding:10px 0;border-radius:7px;background:var(--surface);color:var(--text);font:600 1.7rem/1.3 ui-monospace,Consolas,monospace}
+.bit strong.one{background:var(--accent);color:var(--on)}
+.feedback{background:var(--surface);padding:12px;border-radius:8px;margin:12px 0;display:grid;gap:5px}
+.formula{font:600 .95rem/1.5 ui-monospace,Consolas,monospace}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;border:1px solid var(--border);border-radius:7px;background:var(--bg);color:var(--text);padding:8px 12px;cursor:pointer;min-height:42px}
+button.primary{background:var(--accent);color:var(--on);border-color:var(--accent);margin-left:auto}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+hr{border:0;border-top:1px solid var(--border);margin:14px 0 8px}
+svg{display:block;width:100%;height:auto;max-width:410px;margin:auto}
+.edge{stroke:var(--muted);stroke-width:1.15;opacity:.45}
+.node rect{fill:var(--surface);stroke:var(--border);stroke-width:1}
+.node text{fill:var(--text);font:600 14px ui-monospace,Consolas,monospace}
+.node.active rect{fill:var(--accent);stroke:var(--accent)}
+.node.active text{fill:var(--on)}
+.center{fill:var(--muted);font:13px system-ui,sans-serif}
+.period{fill:var(--text);font:600 28px ui-monospace,Consolas,monospace}
+.small{font-size:.78rem;color:var(--muted);margin:9px 0 0}
+@media(max-width:340px){body{padding:8px}.panel{padding:10px}button{padding:6px 9px}.controls{gap:5px}}
+</style>
+</head>
+<body>
+<main>
+<h1>4-bit Fibonacci LFSR</h1>
+<p class="note">狀態轉移 · Seed = 0001 · Feedback = Q3 ⊕ Q2</p>
+<section class="panel" aria-label="LFSR 狀態模擬">
+  <div class="row"><span class="caption">Clock Cycle</span><output id="count" class="value">0</output></div>
+  <div class="bits" aria-label="Current State">
+    <div class="bit">Q3<strong id="q3">0</strong></div>
+    <div class="bit">Q2<strong id="q2">0</strong></div>
+    <div class="bit">Q1<strong id="q1">0</strong></div>
+    <div class="bit">Q0<strong id="q0" class="one">1</strong></div>
+  </div>
+  <div class="feedback" aria-live="polite" aria-atomic="true">
+    <div id="feedback" class="formula">Feedback = 0 ⊕ 0 = 0</div>
+    <div class="row"><span class="caption">Next State</span><output id="next" class="value">0010</output></div>
+  </div>
+  <div class="controls">
+    <button id="reset" type="button">↺ Reset</button>
+    <button id="prev" type="button" disabled>‹ 上一步</button>
+    <button id="clock" type="button" class="primary">Clock ›</button>
+  </div>
+  <p class="small">點擊 Clock，將暫存器左移一位，並把 XOR 回授值填入 Q0。</p>
+  <hr>
+  <svg id="cycle" viewBox="0 0 410 364" role="img" aria-label="15 個非零狀態的循環圖，藍色表示當前狀態">
+    <defs><marker id="arrow" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0 L5 2.5 L0 5Z" fill="var(--muted)"/></marker></defs>
+    <g id="edges"></g><g id="nodes"></g>
+    <text x="205" y="170" text-anchor="middle" class="center">Maximum Period</text>
+    <text x="205" y="202" text-anchor="middle" class="period">15</text>
+  </svg>
+  <p class="small">依順時針方向依序遍歷 15 個非零狀態。第 15 個 Clock 回到 0001；全 0 為鎖死狀態。</p>
+</section>
+<noscript>請啟用 JavaScript 以操作狀態模擬。</noscript>
+</main>
+<script>
+"use strict";
+const seed=0b0001;
+const nextState=s=>((s<<1)&0b1111)|(((s>>3)^(s>>2))&1);
+const bits=s=>s.toString(2).padStart(4,"0");
+const states=[];
+let s=seed;
+do{
+  if(states.includes(s)||s===0)throw new Error("LFSR sequence error");
+  states.push(s);
+  s=nextState(s);
+}while(s!==seed);
+if(states.length!==15)throw new Error("Unexpected LFSR period");
+let step=0;
+const $=id=>document.getElementById(id);
+const ns="http://www.w3.org/2000/svg";
+const svg=(tag,attrs,parent)=>{
+  const el=document.createElementNS(ns,tag);
+  Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));
+  parent.appendChild(el);
+  return el;
+};
+const points=states.map((_,i)=>{
+  const angle=-Math.PI/2+2*Math.PI*i/states.length;
+  return [205+164*Math.cos(angle),182+158*Math.sin(angle)];
+});
+points.forEach(([x,y],i)=>{
+  const [nx,ny]=points[(i+1)%states.length];
+  const dx=nx-x,dy=ny-y;
+  const dist=Math.hypot(dx,dy);
+  const ux=dx/dist,uy=dy/dist;
+  const edgeOffset=Math.min(26/Math.max(Math.abs(ux),0.001),13/Math.max(Math.abs(uy),0.001))+2;
+  if(dist>2*edgeOffset){
+    svg("line",{x1:x+ux*edgeOffset,y1:y+uy*edgeOffset,x2:nx-ux*edgeOffset,y2:ny-uy*edgeOffset,class:"edge","marker-end":"url(#arrow)"},$("edges"));
+  }
+  const g=svg("g",{class:"node",id:"node-"+i},$("nodes"));
+  svg("rect",{x:x-26,y:y-13,width:52,height:26,rx:4},g);
+  svg("text",{x,y:y+5,"text-anchor":"middle"},g).textContent=bits(states[i]);
+});
+function render(){
+  const i=step%states.length;
+  const q=states[i];
+  const q3=(q>>3)&1,q2=(q>>2)&1;
+  const feedback=q3^q2;
+  $("count").textContent=step;
+  for(let b=3;b>=0;b--){
+    const v=(q>>b)&1,el=$("q"+b);
+    el.textContent=v;
+    el.classList.toggle("one",v===1);
+  }
+  $("feedback").textContent="Feedback = "+q3+" ⊕ "+q2+" = "+feedback;
+  $("next").textContent=bits(nextState(q));
+  $("prev").disabled=step===0;
+  states.forEach((_,j)=>$("node-"+j).classList.toggle("active",j===i));
+  $("cycle").setAttribute("aria-label","15-state cycle; current state "+bits(q));
+}
+$("clock").addEventListener("click",()=>{step++;render()});
+$("prev").addEventListener("click",()=>{step=Math.max(0,step-1);render()});
+$("reset").addEventListener("click",()=>{step=0;render()});
+render();
+</script>
+</body>
+</html>
