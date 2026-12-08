@@ -1,6 +1,6 @@
 # HDLBits｜Dualedge-1
 
-## 題目說明
+# 題目說明
 
 [Dualedge - HDLBits](https://hdlbits.01xz.net/wiki/Dualedge)
 
@@ -12,7 +12,7 @@
 
 注意：兩者的電路行為不一定完全相同。Flip-Flop 的輸出不會因組合邏輯路徑延遲而產生 Glitch，但使用組合邏輯模擬雙邊緣觸發的電路可能產生 Glitch，本題忽略此問題。
 
-## 解題原理
+# 解題原理
 
 解法２：[HDLBits｜Dualedge-2](../HDLBits%EF%BD%9CDualedge-2/README.md)。
 
@@ -23,7 +23,7 @@
   | 正緣 | 正準位 | <code>pos ← d</code> |
   | 負緣 | 負準位 | <code>neg ← d</code> |
 
-## 程式實作
+# 程式實作
 
 ```verilog
 module top_module (

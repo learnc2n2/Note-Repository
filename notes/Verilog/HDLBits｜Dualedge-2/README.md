@@ -1,6 +1,6 @@
 # HDLBits｜Dualedge-2
 
-## 解題原理
+# 解題原理
 
 解法１：[HDLBits｜Dualedge-1](../HDLBits%EF%BD%9CDualedge-1/README.md) 。
 
@@ -34,7 +34,7 @@
 </li>
 </ul>
 
-## 程式實作
+# 程式實作
 
 ```verilog
 module top_module (

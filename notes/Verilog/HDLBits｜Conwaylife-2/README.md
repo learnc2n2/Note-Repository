@@ -1,6 +1,6 @@
 # HDLBits｜Conwaylife-2
 
-## 解題原理
+# 解題原理
 
 解法１：[HDLBits｜Conwaylife-1](../HDLBits%EF%BD%9CConwaylife-1/README.md) 。
 
@@ -142,7 +142,7 @@
 - <code>sum9 = 4</code> 且 <code>d = 1</code>：更新狀態為 1
 - 其餘更新狀態為 0
 
-## 程式實作
+# 程式實作
 
 ```verilog
 module top_module(

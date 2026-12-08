@@ -1,6 +1,6 @@
 # HDLBits｜Conwaylife-1
 
-## 題目說明
+# 題目說明
 
 [Conwaylife - HDLBits](https://hdlbits.01xz.net/wiki/Conwaylife)
 
@@ -49,7 +49,7 @@ HDLBits 支援 SystemVerilog，因此也可以使用二維向量進行設計。
 
 遊戲狀態應在每個 Clock Cycle 推進一個 Time Step。
 
-## 解題原理
+# 解題原理
 
 解法２：[HDLBits｜Conwaylife-2](../HDLBits%EF%BD%9CConwaylife-2/README.md) 。
 
@@ -69,7 +69,7 @@ HDLBits 支援 SystemVerilog，因此也可以使用二維向量進行設計。
   - 圖中以 <code>(0,0)</code> 為中心，依 <code>Conway_Machine.in</code> 的位元順序排列。
     ![](../../../assets/images/Verilog/HDLBits%EF%BD%9CConwaylife-1/conway-wrap.svg)
 
-## 程式實作
+# 程式實作
 
 ```verilog
 module top_module(

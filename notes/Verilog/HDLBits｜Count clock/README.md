@@ -1,6 +1,6 @@
 # HDLBits｜Count clock
 
-## 題目說明
+# 題目說明
 
 [Count clock - HDLBits](https://hdlbits.01xz.net/wiki/Count_clock)
 
@@ -28,7 +28,7 @@
 
 不存在 00:00:00 的時間狀態。
 
-## 解題原理
+# 解題原理
 
 ![](../../../assets/images/Verilog/HDLBits%EF%BD%9CCount%20clock/clock-enable.svg)
 
@@ -51,7 +51,7 @@
   </li>
   </ul>
 
-## 程式實作
+# 程式實作
 
 ```verilog
 module top_module (
