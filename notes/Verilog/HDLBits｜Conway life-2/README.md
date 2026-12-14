@@ -1,13 +1,13 @@
-# HDLBits｜Conwaylife-2
+# HDLBits｜Conway life-2
 
 # 解題原理
 
-解法１：[HDLBits｜Conwaylife-1](../HDLBits%EF%BD%9CConwaylife-1/README.md) 。
+解法１：[HDLBits｜Conway life-1](../HDLBits%EF%BD%9CConway%20life-1/README.md) 。
 
 ### 加法運算化簡
 
 - 相鄰的中心位元判斷會使用到重複的區塊
-  ![](../../../assets/images/Verilog/HDLBits%EF%BD%9CConwaylife-2/download.svg)
+  ![](../../../assets/images/Verilog/HDLBits%EF%BD%9CConway%20life-2/download.svg)
 - 建立一個 3 位元加總的模組，可以在不同位置重複利用
   - <code>FA</code> 為三位元的加法器
 - 將上、中、下三列的 <code>sum3</code> 相加，得到九宮格總數 <code>sum9[C]</code>

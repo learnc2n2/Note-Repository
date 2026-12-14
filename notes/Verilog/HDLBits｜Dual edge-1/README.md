@@ -1,4 +1,4 @@
-# HDLBits｜Dualedge-1
+# HDLBits｜Dual edge-1
 
 # 題目說明
 
@@ -14,7 +14,7 @@
 
 # 解題原理
 
-解法２：[HDLBits｜Dualedge-2](../HDLBits%EF%BD%9CDualedge-2/README.md)。
+解法２：[HDLBits｜Dual edge-2](../HDLBits%EF%BD%9CDual%20edge-2/README.md)。
 
 - 雙邊緣的取樣 = 正緣觸發取樣 + 負緣觸發取樣
 - 使用 <code>clk</code> 控制 MUX，輸出最近取樣的結果

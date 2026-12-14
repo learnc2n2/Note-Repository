@@ -1,4 +1,4 @@
-# HDLBits｜Conwaylife-1
+# HDLBits｜Conway life-1
 
 # 題目說明
 
@@ -24,7 +24,7 @@
 
 例如，位於 <code>(0,0)</code> 的細胞具有以下 8 個鄰居：
 
-![](../../../assets/images/Verilog/HDLBits%EF%BD%9CConwaylife-1/download.svg)
+![](../../../assets/images/Verilog/HDLBits%EF%BD%9CConway%20life-1/download.svg)
 
 16 × 16 的網格以一個 256-bit 向量表示，每 16 個位元代表一列。
 
@@ -51,7 +51,7 @@ HDLBits 支援 SystemVerilog，因此也可以使用二維向量進行設計。
 
 # 解題原理
 
-解法２：[HDLBits｜Conwaylife-2](../HDLBits%EF%BD%9CConwaylife-2/README.md) 。
+解法２：[HDLBits｜Conway life-2](../HDLBits%EF%BD%9CConway%20life-2/README.md) 。
 
 ### 基底模組
 
@@ -67,7 +67,7 @@ HDLBits 支援 SystemVerilog，因此也可以使用二維向量進行設計。
   - 座標 <code>(i,j)</code> 對應 <code>q[16*i + j]</code>
 - 使用 <code>L</code> 、<code>R</code>、<code>U</code>、<code>D</code>代表周圍位元與中心的位址位移關係
   - 圖中以 <code>(0,0)</code> 為中心，依 <code>Conway_Machine.in</code> 的位元順序排列。
-    ![](../../../assets/images/Verilog/HDLBits%EF%BD%9CConwaylife-1/conway-wrap.svg)
+    ![](../../../assets/images/Verilog/HDLBits%EF%BD%9CConway%20life-1/conway-wrap.svg)
 
 # 程式實作
 

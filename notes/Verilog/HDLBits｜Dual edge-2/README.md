@@ -1,8 +1,8 @@
-# HDLBits｜Dualedge-2
+# HDLBits｜Dual edge-2
 
 # 解題原理
 
-解法１：[HDLBits｜Dualedge-1](../HDLBits%EF%BD%9CDualedge-1/README.md) 。
+解法１：[HDLBits｜Dual edge-1](../HDLBits%EF%BD%9CDual%20edge-1/README.md) 。
 
 ### XOR 特性
 

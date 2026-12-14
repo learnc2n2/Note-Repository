@@ -1,4 +1,4 @@
-# HDLBits｜Edgedetect2
+# HDLBits｜Edge detect 2
 
 # 題目說明
 
