@@ -48,27 +48,27 @@
 
 #### CS1 狀態轉移表
 
-| $\text{State}$ | $\text{Condition}$ | $\text{Next State}$ | $\text{Output}$ |
+| State | Condition | Next State | Output |
 | --- | --- | --- | --- |
-| $\text{LEFT}$ | $\mathrm{bump\_left} = 0$ | $\text{LEFT}$ | $\mathrm{walk\_left} = 1$ |
-| $\text{LEFT}$ | $\mathrm{bump\_left} = 1$ | $\text{RIGHT}$ | $\mathrm{walk\_left} = 1$ |
-| $\text{RIGHT}$ | $\mathrm{bump\_right} = 0$ | $\text{RIGHT}$ | $\mathrm{walk\_right} = 1$ |
-| $\text{RIGHT}$ | $\mathrm{bump\_right} = 1$ | $\text{LEFT}$ | $\mathrm{walk\_right} = 1$ |
+| LEFT | `bump_left = 0` | LEFT | `walk_left = 1` |
+| LEFT | `bump_left = 1` | RIGHT | `walk_left = 1` |
+| RIGHT | `bump_right = 0` | RIGHT | `walk_right = 1` |
+| RIGHT | `bump_right = 1` | LEFT | `walk_right = 1` |
 
 #### CS2 狀態轉移表
 
-| $\text{State}$ | $\text{Condition}$ | $\text{Next State}$ | $\text{Output}$ |
+| State | Condition | Next State | Output |
 | --- | --- | --- | --- |
-| $\text{NONE}$ | $\mathrm{ground} = 1\quad\text{\&\&}\quad\mathrm{dig} = 0$ | $\text{NONE}$ | $\text{Don't care}$ |
-| $\text{NONE}$ | $\mathrm{ground} = 0$ | $\text{AAAH}$ | $\text{Don't care}$ |
-| $\text{NONE}$ | $\mathrm{ground} = 1\quad\text{\&\&}\quad\mathrm{dig} = 1$ | $\text{DIGG}$ | $\text{Don't care}$ |
-| $\text{AAAH}$ | $\mathrm{ground} = 0$ | $\text{AAAH}$ | $\mathrm{aaah} = 1$ |
-| $\text{AAAH}$ | $\mathrm{ground} = 1\quad\text{\&\&}\quad\mathrm{FALL} < 21$ | $\text{NONE}$ | $\mathrm{aaah} = 1$ |
-| $\text{AAAH}$ | $\mathrm{ground} = 1\quad\text{\&\&}\quad\mathrm{FALL} \ge 21$ | $\text{DIE}$ | $\mathrm{aaah} = 1$ |
-| $\text{DIGG}$ | $\mathrm{ground} = 1\quad\text{\&\&}\quad\mathrm{dig} = 1$ | $\text{DIGG}$ | $\mathrm{digging} = 1$ |
-| $\text{DIGG}$ | $\mathrm{ground} = 1\quad\text{\&\&}\quad\mathrm{dig} = 0$ | $\text{DIGG}$ | $\mathrm{digging} = 1$ |
-| $\text{DIGG}$ | $\mathrm{ground} = 0$ | $\text{AAAH}$ | $\mathrm{digging} = 1$ |
-| $\text{DIE}$ | $\text{Don't care}$ | $\text{DIE}$ | $\text{All zero}$ |
+| NONE | `ground = 1 && dig = 0` | NONE | Don't care |
+| NONE | `ground = 0` | AAAH | Don't care |
+| NONE | `ground = 1 && dig = 1` | DIGG | Don't care |
+| AAAH | `ground = 0` | AAAH | `aaah = 1` |
+| AAAH | <code>ground = 1 && FALL < 21</code> | NONE | `aaah = 1` |
+| AAAH | <code>ground = 1 && FALL >= 21</code> | DIE | `aaah = 1` |
+| DIGG | `ground = 1 && dig = 1` | DIGG | `digging = 1` |
+| DIGG | `ground = 1 && dig = 0` | DIGG | `digging = 1` |
+| DIGG | `ground = 0` | AAAH | `digging = 1` |
+| DIE | Don't care | DIE | All zero |
 
 # 程式實作
 
